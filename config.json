@@ -1,5 +1,5 @@
 {
-  "minimumVersion": "0.21.2",
+  "minimumVersion": "0.22.0",
   "hideAfterDays": 7,
   "removeAfterDays": 30,
   "statusUrl": "https://open-wanderer.github.io/servers/server/status.json",

@@ -4,7 +4,7 @@ The public [wanderer](https://github.com/open-wanderer/wanderer) servers shown o
 
 ## List your server
 
-Your server must run wanderer 0.21.2 or newer and be reachable over HTTPS.
+Your server must run wanderer 0.22.0 or newer and be reachable over HTTPS.
 
 1. Add a DNS TXT record that names your GitHub account. For `https://trails.example.org`:
 
@@ -23,7 +23,7 @@ Every server is checked once a day for its version, whether signup is open, and 
 
 Activities are measured, not entered: the list shows those that make up at least 15% of the public trails created on the server. A server with fewer than 20 public trails shows none.
 
-- A server older than 0.21.2 is not listed. It appears by itself after an update.
+- A server older than 0.22.0 is not listed. It appears by itself after an update.
 - A server that has not answered for 7 days is hidden, and its operator is mentioned in an issue. It returns by itself once it is back online.
 - After 30 days a pull request proposes to remove the entry.
 
@@ -37,7 +37,7 @@ Activities are measured, not entered: the list shows those that make up at least
 | `config.json` | Minimum version, time limits and measured activities |
 
 - If an operator cannot set a DNS record, confirm the ownership another way and add the label `ownership-verified`. It counts only for the current text of the issue. After an edit, remove it and add it again.
-- When you change the minimum version, change the form in `.github/ISSUE_TEMPLATE` too. The minimum version matches `kMinimumServerVersion` in the app.
+- When you change the minimum version, change the form in `.github/ISSUE_TEMPLATE` too. It must not be lower than `kMinimumServerVersion` in the app.
 
 Published files:
 
