@@ -1,0 +1,17 @@
+{
+  "minimumVersion": "0.21.2",
+  "hideAfterDays": 7,
+  "removeAfterDays": 30,
+  "statusUrl": "https://open-wanderer.github.io/servers/server/status.json",
+  "categories": [
+    "General",
+    "Hiking",
+    "Running",
+    "Cycling",
+    "Mountain biking",
+    "Climbing",
+    "Winter sports",
+    "Water sports",
+    "Motorised"
+  ]
+}

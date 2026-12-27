@@ -1,0 +1,68 @@
+name: Add or update a server
+description: List your public wanderer server on wanderer.to and in the app.
+title: "Server: "
+labels: ["server"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your server must run wanderer 0.21.2 or newer and be reachable over HTTPS.
+
+        To show that the domain is yours, add a DNS TXT record before you submit. For `https://trails.example.org`, the record is `_wanderer.trails.example.org` with the value `github=your-github-name`.
+
+        To update a listed server, fill in the form again.
+  - type: input
+    attributes:
+      label: Name
+      description: At most 60 characters.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: URL
+      placeholder: https://trails.example.org
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Description
+      description: One or two sentences, at most 300 characters.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Image
+      description: Drag a PNG or JPEG into this field. Ideally 800×400 pixels, at most 1 MB.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Regions
+      description: Up to 6 countries or continents, separated by commas. Use World if your server has no regional focus.
+      placeholder: Germany, Austria
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Languages
+      description: Languages spoken on your server, separated by commas.
+      placeholder: German, English
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Categories
+      description: Up to 6. Choose General if your server has no focus.
+      multiple: true
+      options:
+        - General
+        - Hiking
+        - Running
+        - Cycling
+        - Mountain biking
+        - Climbing
+        - Winter sports
+        - Water sports
+        - Motorised
+    validations:
+      required: true

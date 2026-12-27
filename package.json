@@ -1,0 +1,11 @@
+{
+  "name": "wanderer-servers",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Giretti",
+  "url": "https://giretti.gatti.ninja",
+  "description": "An instance for Italy, with motorcycle category added.",
+  "image": "gatti.ninja.jpg",
+  "regions": [
+    "IT"
+  ],
+  "languages": [
+    "it"
+  ],
+  "categories": [
+    "Cycling",
+    "Motorised",
+    "General"
+  ],
+  "maintainers": [
+    "twisterrm"
+  ]
+}

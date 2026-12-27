@@ -1,0 +1,19 @@
+{
+  "name": "Glitchy.Social Wanderer",
+  "url": "https://wanderer.glitchy.social",
+  "description": "Wanderer instance for Glitchy.Social users",
+  "image": "glitchy.social.jpg",
+  "regions": [
+    "UA"
+  ],
+  "languages": [
+    "en",
+    "uk"
+  ],
+  "categories": [
+    "General"
+  ],
+  "maintainers": [
+    "estevez-dev"
+  ]
+}

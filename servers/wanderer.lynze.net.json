@@ -1,0 +1,23 @@
+{
+  "name": "wanderer alojado por Lynze",
+  "url": "https://wanderer.lynze.net",
+  "description": "Una instancia wanderer para usuarios de España",
+  "image": "lynze.net.jpg",
+  "regions": [
+    "ES"
+  ],
+  "languages": [
+    "es",
+    "ca",
+    "eu",
+    "gl",
+    "oc"
+  ],
+  "categories": [
+    "Hiking",
+    "Cycling"
+  ],
+  "maintainers": [
+    "acmg"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Towiski",
+  "url": "https://wanderer.towiski.de",
+  "description": "My Wanderer instance for the paths less traveled. Signups welcome.",
+  "image": "towiski.de.jpg",
+  "regions": [
+    "TZ",
+    "LK",
+    "DE",
+    "LA"
+  ],
+  "languages": [
+    "en",
+    "de"
+  ],
+  "categories": [
+    "Cycling",
+    "Hiking"
+  ],
+  "maintainers": [
+    "mbethke"
+  ]
+}

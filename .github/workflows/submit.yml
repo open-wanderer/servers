@@ -1,0 +1,59 @@
+name: Submission
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  submit:
+    # The form adds its label while the issue is opened, which would start a
+    # second run without this condition.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'server') &&
+      github.event.issue.state == 'open' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ownership-verified')
+    concurrency:
+      group: submission-${{ github.event.issue.number }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      COMMENT_FILE: /tmp/comment.md
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: check
+        run: node scripts/submit.mjs
+      - run: npm run validate
+      - name: Open or update the pull request
+        if: steps.check.outputs.id != ''
+        env:
+          ID: ${{ steps.check.outputs.id }}
+        run: |
+          branch="submission/$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$branch"
+          git add --all servers images
+          if git diff --cached --quiet; then
+            echo "The entry is already up to date."
+            exit 0
+          fi
+          git commit --message "Add or update $ID"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$branch" --title "Add or update $ID" --body "Closes #$ISSUE"
+          fi
+      - name: Withdraw an earlier pull request
+        if: steps.check.outputs.id == ''
+        run: |
+          number="$(gh pr list --head "submission/$ISSUE" --state open --json number --jq '.[].number')"
+          if [ -n "$number" ]; then
+            gh pr close "$number" --comment "The submission was edited and no longer passes the checks."
+          fi
+      - run: gh issue comment "$ISSUE" --body-file "$COMMENT_FILE"

@@ -1,0 +1,19 @@
+{
+  "name": "Hong Kong Wanderer",
+  "url": "https://wanderer.saankofi.com",
+  "description": "A community map of Hong Kong’s hikes, from well-known routes to hidden spots. Signups are welcome.",
+  "image": "saankofi.com.png",
+  "regions": [
+    "HK"
+  ],
+  "languages": [
+    "en",
+    "zh-Hant"
+  ],
+  "categories": [
+    "Hiking"
+  ],
+  "maintainers": [
+    "heidar"
+  ]
+}

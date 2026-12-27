@@ -1,0 +1,21 @@
+{
+  "name": "Das WadeZimmer",
+  "url": "https://wadezimmer.de",
+  "description": "Actively maintained Wanderer instance located in Hamburg Germany. Currently most of the tracks are located in Europe but any track is welcome.",
+  "image": "wadezimmer.de.jpg",
+  "regions": [
+    "150",
+    "DE"
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "categories": [
+    "Cycling",
+    "Hiking"
+  ],
+  "maintainers": [
+    "Guacam-Ole"
+  ]
+}

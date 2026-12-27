@@ -1,0 +1,18 @@
+{
+  "name": "Trails by Softwerke Magdeburg",
+  "url": "https://trails.magdeburg.jetzt",
+  "description": "Find and share cool places & tours near Magdeburg & Saxony-Anhalt on this public instance. It is run by Softwerke Magdeburg, a non-profit association that's locally providing various free & open services to the public.",
+  "image": "magdeburg.jetzt.png",
+  "regions": [
+    "DE"
+  ],
+  "languages": [
+    "de"
+  ],
+  "categories": [
+    "General"
+  ],
+  "maintainers": [
+    "moqmar"
+  ]
+}

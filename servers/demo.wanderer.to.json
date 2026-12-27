@@ -1,0 +1,18 @@
+{
+  "name": "Demo Server",
+  "url": "https://demo.wanderer.to",
+  "description": "A public demo instance of wanderer. Everyone can log in and try out all features—upload trails, create lists, explore the interface, and test federation. Data is reset periodically, so feel free to experiment.",
+  "image": "wanderer.to.png",
+  "regions": [
+    "001"
+  ],
+  "languages": [
+    "en"
+  ],
+  "categories": [
+    "General"
+  ],
+  "maintainers": [
+    "Flomp"
+  ]
+}
