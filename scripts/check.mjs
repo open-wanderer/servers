@@ -4,7 +4,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { config, root } from "../lib/config.mjs";
 import { readEntries, registryErrors } from "../lib/entry.mjs";
 import { probe } from "../lib/probe.mjs";
-import { looksLikeOwnOutage, nextStatus, toListing } from "../lib/status.mjs";
+import { compareListings, looksLikeOwnOutage, nextStatus, toListing } from "../lib/status.mjs";
 
 // The published status holds how long a server has been down. Starting over
 // after a failed download would lose that, so only a 404 counts as empty.
@@ -43,7 +43,7 @@ for (const { id } of entries) servers[id] = nextStatus(previous[id], results[id]
 const listings = entries
   .filter(({ id }) => !servers[id].hidden)
   .map(({ id, entry }) => toListing(entry, servers[id]))
-  .sort((a, b) => Number(b.signupOpen === true) - Number(a.signupOpen === true) || a.name.localeCompare(b.name, "en"));
+  .sort(compareListings);
 
 const dist = new URL("dist/server/", root);
 rmSync(new URL("dist/", root), { recursive: true, force: true });

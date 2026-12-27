@@ -6,7 +6,7 @@ import { config, root } from "../lib/config.mjs";
 import { entryErrors, normalizeUrl, registryErrors } from "../lib/entry.mjs";
 import { imageErrors, readImage } from "../lib/image.mjs";
 import { isAtLeast, probe } from "../lib/probe.mjs";
-import { looksLikeOwnOutage, nextStatus, planFollowUp, toListing } from "../lib/status.mjs";
+import { compareListings, looksLikeOwnOutage, nextStatus, planFollowUp, toListing } from "../lib/status.mjs";
 import { imageUrl, ownsDomain, parseForm, toEntry } from "../lib/submission.mjs";
 
 const now = new Date("2027-01-31T00:00:00.000Z");
@@ -128,6 +128,12 @@ test("listings keep the fields of released apps", () => {
   assert.deepEqual(listing.region, ["Italy"]);
   assert.deepEqual(listing.language, ["Italian"]);
   assert.deepEqual(listing.category, ["Cycling", "Motorised", "General"]);
+});
+
+test("listings are sorted by usefulness", () => {
+  const listing = (name, signupOpen, demo = false) => ({ name, signupOpen, demo });
+  const sorted = [listing("A demo", true, true), listing("B", false), listing("D", true), listing("C", true)].sort(compareListings);
+  assert.deepEqual(sorted.map(({ name }) => name), ["C", "D", "B", "A demo"]);
 });
 
 const asset = "https://github.com/user-attachments/assets/2858a93e-bd47-48af-8360-958225dafd5d";

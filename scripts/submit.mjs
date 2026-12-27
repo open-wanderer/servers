@@ -70,6 +70,7 @@ if (errors.length) {
     const current = JSON.parse(readFileSync(file, "utf8"));
     rmSync(new URL(`images/${current.image}`, root), { force: true });
     entry.maintainers = [...new Set([...current.maintainers, login])].slice(0, 5);
+    if (current.demo) entry.demo = true;
   }
   entry.image = `${id}.${readImage(image).extension}`;
   writeFileSync(new URL(`images/${entry.image}`, root), image);

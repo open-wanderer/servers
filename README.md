@@ -30,6 +30,7 @@ Every server is checked once a day for its version, whether signup is open, and 
 | Path | Content |
 | --- | --- |
 | `servers/<host>.json` | One entry per server, with ISO region and language codes |
+| | `"demo": true` marks a server whose data is reset. It is sorted last and labeled as a test server. |
 | `images/` | Banners |
 | `config.json` | Minimum version, time limits and categories |
 
