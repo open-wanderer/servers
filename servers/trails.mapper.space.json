@@ -3,18 +3,9 @@
   "url": "https://trails.mapper.space",
   "description": "🗺️ Here be dragons 🗺️ A small generalist instance",
   "image": "mapper.space.png",
-  "regions": [
-    "150",
-    "FR"
-  ],
+  "countries": [],
   "languages": [
     "fr"
-  ],
-  "categories": [
-    "Hiking",
-    "Cycling",
-    "Water sports",
-    "Running"
   ],
   "maintainers": [
     "mapperfr"

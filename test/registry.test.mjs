@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { languageCode, languageName, regionCode, regionName } from "../lib/codes.mjs";
+import { countryCode, countryName, languageCode, languageName } from "../lib/codes.mjs";
 import { config, root } from "../lib/config.mjs";
 import { entryErrors, normalizeUrl, registryErrors } from "../lib/entry.mjs";
 import { imageErrors, readImage } from "../lib/image.mjs";
-import { isAtLeast, probe } from "../lib/probe.mjs";
+import { isAtLeast, measureActivities, probe } from "../lib/probe.mjs";
 import { compareListings, looksLikeOwnOutage, nextStatus, planFollowUp, toListing } from "../lib/status.mjs";
 import { imageUrl, ownsDomain, parseForm, toEntry } from "../lib/submission.mjs";
 
@@ -16,13 +16,13 @@ const up = { state: "up", version: "0.21.2", signupOpen: true, users: 3, publicT
 test("the registry is valid", () => assert.deepEqual(registryErrors(), []));
 
 test("names and codes resolve", () => {
-  const regions = { Germany: "DE", de: "DE", "The Netherlands": "NL", Turkey: "TR", europe: "150", World: "001", "Hong Kong": "HK", UK: "GB" };
-  for (const [text, code] of Object.entries(regions)) assert.equal(regionCode(text), code, text);
+  const countries = { Germany: "DE", de: "DE", "The Netherlands": "NL", Turkey: "TR", "Hong Kong": "HK", UK: "GB" };
+  for (const [text, code] of Object.entries(countries)) assert.equal(countryCode(text), code, text);
   const languages = { German: "de", EN: "en", "Chinese (Traditional)": "zh-Hant", Catalan: "ca" };
   for (const [text, code] of Object.entries(languages)) assert.equal(languageCode(text), code, text);
-  for (const text of ["Bavaria", "ZZ", "EU", "", "constructor"]) assert.equal(regionCode(text), undefined, text);
+  for (const text of ["Bavaria", "Europe", "ZZ", "EU", "", "constructor"]) assert.equal(countryCode(text), undefined, text);
   assert.equal(languageCode("Klingonish"), undefined);
-  assert.equal(regionName("DE"), "Germany");
+  assert.equal(countryName("DE"), "Germany");
   assert.equal(languageName("oc"), "Occitan");
 });
 
@@ -82,6 +82,20 @@ test("the probe tells servers apart", async () => {
   assert.equal((await run([200, "x".repeat(300_000)], [404, ""])).state, "down");
 });
 
+test("activities are measured by share", async () => {
+  const counts = { Biking: 60, Hiking: 25, Walking: 14 };
+  const trails = (status) => async (url) => {
+    const activity = /category\.name="(\w+)"/.exec(new URL(url).searchParams.get("filter"))[1];
+    return new Response(JSON.stringify({ totalItems: counts[activity] ?? 0 }), { status });
+  };
+  const never = async () => assert.fail("no request expected");
+  assert.deepEqual(await measureActivities("https://a.example.org", 100, trails(200)), ["Biking", "Hiking"]);
+  assert.equal(await measureActivities("https://a.example.org", 100, trails(500)), null);
+  assert.deepEqual(await measureActivities("https://a.example.org", 19, never), []);
+  const before = nextStatus(undefined, { ...up, activities: ["Biking"] }, now);
+  assert.deepEqual(nextStatus(before, up, now).activities, ["Biking"]);
+});
+
 test("servers are hidden and return", () => {
   const first = nextStatus(undefined, up, now);
   assert.equal(first.hidden, null);
@@ -123,11 +137,12 @@ test("follow-ups happen once per downtime", () => {
 
 test("listings keep the fields of released apps", () => {
   const entry = JSON.parse(readFileSync(new URL("servers/giretti.gatti.ninja.json", root), "utf8"));
-  const listing = toListing(entry, nextStatus(undefined, up, now));
+  const listing = toListing(entry, nextStatus(undefined, { ...up, activities: ["Biking"] }, now));
   assert.equal(listing.image, "/server/imgs/gatti.ninja.jpg");
   assert.deepEqual(listing.region, ["Italy"]);
   assert.deepEqual(listing.language, ["Italian"]);
-  assert.deepEqual(listing.category, ["Cycling", "Motorised", "General"]);
+  assert.deepEqual(listing.category, ["Biking"]);
+  assert.deepEqual(toListing({ ...entry, countries: [] }, nextStatus(undefined, up, now)).region, ["World"]);
 });
 
 test("listings are sorted by usefulness", () => {
@@ -139,20 +154,26 @@ test("listings are sorted by usefulness", () => {
 const asset = "https://github.com/user-attachments/assets/2858a93e-bd47-48af-8360-958225dafd5d";
 const body = (over = {}) => Object.entries({
   Name: "Trails", URL: "https://trails.example.org/", Description: "Two\nlines", Image: `<img src="${asset}" />`,
-  Regions: "Turkey, Europe", Languages: "Turkish, en", Categories: "Hiking, Running", ...over,
+  Countries: "Turkey, gr", Languages: "Turkish, en", ...over,
 }).map(([key, value]) => `### ${key}\r\n\r\n${value}`).join("\r\n\r\n");
 
 test("a submission becomes an entry", () => {
   const { entry, errors } = toEntry(parseForm(body()), "someone");
   assert.deepEqual(errors, []);
   assert.deepEqual(entryErrors(entry), []);
-  assert.deepEqual([entry.url, entry.description, entry.regions, entry.languages, entry.categories],
-    ["https://trails.example.org", "Two lines", ["TR", "150"], ["tr", "en"], ["Hiking", "Running"]]);
+  assert.deepEqual([entry.url, entry.description, entry.countries, entry.languages],
+    ["https://trails.example.org", "Two lines", ["TR", "GR"], ["tr", "en"]]);
+  for (const Countries of ["_No response_", "Everyone", "world"]) {
+    const result = toEntry(parseForm(body({ Countries })), "someone");
+    assert.deepEqual([result.errors, result.entry.countries], [[], []]);
+  }
 });
 
 test("a bad submission lists its problems", () => {
   const errorsOf = (over) => toEntry(parseForm(body(over)), "someone").errors.join("\n");
-  assert.match(errorsOf({ Regions: "Bavaria" }), /Bavaria/);
+  assert.match(errorsOf({ Countries: "Bavaria" }), /Bavaria/);
+  assert.match(errorsOf({ Countries: "DE, FR, IT, ES" }), /at most 3 countries/);
+  assert.match(errorsOf({ Languages: "_No response_" }), /between 1 and 3 languages/);
   assert.match(errorsOf({ URL: "https://trails.example.org/../../x" }), /URL/);
   assert.match(errorsOf({ Name: "_No response_" }), /name is missing/);
   assert.match(errorsOf({ Image: "https://evil.example.org/x.png" }), /Upload the image/);
@@ -170,9 +191,7 @@ test("the DNS record names the GitHub account", async () => {
   assert.ok(!await ownsDomain("a.example.org", "someone", async () => { throw new Error("ENOTFOUND"); }));
 });
 
-test("the form offers the configured categories", () => {
+test("the form names the minimum version", () => {
   const form = readFileSync(new URL(".github/ISSUE_TEMPLATE/add_server.yml", root), "utf8");
-  const options = [...form.split("options:")[1].matchAll(/^ {8}- (.+)$/gm)].map((match) => match[1]);
-  assert.deepEqual(options, config.categories);
   assert.ok(form.includes(`wanderer ${config.minimumVersion} or newer`));
 });

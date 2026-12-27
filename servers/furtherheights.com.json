@@ -3,14 +3,12 @@
   "url": "https://furtherheights.com",
   "description": "A community instance for mapping trails and joining fellow hikers in the Pacific Northwest of North America. Trails from anywhere are welcome.",
   "image": "furtherheights.com.png",
-  "regions": [
-    "003"
+  "countries": [
+    "US",
+    "CA"
   ],
   "languages": [
     "en"
-  ],
-  "categories": [
-    "General"
   ],
   "maintainers": [
     "mozillamonks"

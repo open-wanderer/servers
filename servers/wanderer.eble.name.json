@@ -3,18 +3,10 @@
   "url": "https://wanderer.eble.name",
   "description": "Private Wanderer Instance, planned to replace Komoot after its dismal dying",
   "image": "eble.name.jpg",
-  "regions": [
-    "150",
-    "DE"
-  ],
+  "countries": [],
   "languages": [
     "en",
     "de"
-  ],
-  "categories": [
-    "Hiking",
-    "Mountain biking",
-    "Climbing"
   ],
   "maintainers": [
     "aeble"

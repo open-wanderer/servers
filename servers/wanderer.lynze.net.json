@@ -3,19 +3,11 @@
   "url": "https://wanderer.lynze.net",
   "description": "Una instancia wanderer para usuarios de España",
   "image": "lynze.net.jpg",
-  "regions": [
+  "countries": [
     "ES"
   ],
   "languages": [
-    "es",
-    "ca",
-    "eu",
-    "gl",
-    "oc"
-  ],
-  "categories": [
-    "Hiking",
-    "Cycling"
+    "es"
   ],
   "maintainers": [
     "acmg"

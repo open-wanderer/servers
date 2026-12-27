@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { config, root } from "../lib/config.mjs";
 import { readEntries, registryErrors } from "../lib/entry.mjs";
-import { probe } from "../lib/probe.mjs";
+import { isAtLeast, measureActivities, probe } from "../lib/probe.mjs";
 import { compareListings, looksLikeOwnOutage, nextStatus, toListing } from "../lib/status.mjs";
 
 // The published status holds how long a server has been down. Starting over
@@ -31,6 +31,12 @@ await Promise.all(entries.map(async ({ id, entry }) => {
     await sleep(5_000);
     results[id] = await probe(entry.url);
   }
+  const { state, version, publicTrails } = results[id];
+  if (state === "up" && isAtLeast(version, config.minimumVersion)) {
+    const activities = await measureActivities(entry.url, publicTrails);
+    if (activities) results[id].activities = activities;
+    else console.warn(`Counting the activities of ${id} failed, keeping the previous ones.`);
+  }
 }));
 if (looksLikeOwnOutage(previous, results)) {
   throw new Error("Most servers went down at once. Not publishing this result.");
@@ -53,6 +59,6 @@ writeFileSync(new URL("servers.json", dist), JSON.stringify(listings, null, 2));
 writeFileSync(new URL("status.json", dist), JSON.stringify({ checkedAt: now.toISOString(), servers }, null, 2));
 
 for (const [id, s] of Object.entries(servers)) {
-  console.log(`${s.hidden ? "hidden" : "listed"}  ${id}  ${s.version ?? "no version"}  ${s.hidden ?? ""}`);
+  console.log(`${s.hidden ? "hidden" : "listed"}  ${id}  ${s.version ?? "no version"}  ${s.hidden ?? s.activities.join(", ")}`);
 }
 console.log(`${listings.length} of ${entries.length} servers listed.`);

@@ -3,15 +3,12 @@
   "url": "https://wanderer.grons.nl",
   "description": "Collecting hikes in all of the Netherlands",
   "image": "grons.nl.jpg",
-  "regions": [
+  "countries": [
     "NL"
   ],
   "languages": [
     "nl",
     "en"
-  ],
-  "categories": [
-    "Hiking"
   ],
   "maintainers": [
     "erikvanoosten"

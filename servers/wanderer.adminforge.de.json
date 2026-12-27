@@ -3,15 +3,10 @@
   "url": "https://wanderer.adminforge.de",
   "description": "General-purpose instance provided by adminForge.de. It is supported through voluntary donations from the users of adminForge.de.",
   "image": "adminforge.de.png",
-  "regions": [
-    "DE"
-  ],
+  "countries": [],
   "languages": [
     "de",
     "en"
-  ],
-  "categories": [
-    "General"
   ],
   "maintainers": [
     "Dominion0815"

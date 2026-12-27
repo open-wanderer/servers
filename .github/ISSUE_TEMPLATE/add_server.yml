@@ -37,32 +37,13 @@ body:
       required: true
   - type: input
     attributes:
-      label: Regions
-      description: Up to 6 countries or continents, separated by commas. Use World if your server has no regional focus.
-      placeholder: Germany, Austria
-    validations:
-      required: true
+      label: Countries
+      description: Who is this server for? Name up to 3 countries, separated by commas. Leave this empty if it is for everyone. It doesn't matter where the server is hosted.
+      placeholder: Czechia, Slovakia
   - type: input
     attributes:
       label: Languages
-      description: Languages spoken on your server, separated by commas.
-      placeholder: German, English
-    validations:
-      required: true
-  - type: dropdown
-    attributes:
-      label: Categories
-      description: Up to 6. Choose General if your server has no focus.
-      multiple: true
-      options:
-        - General
-        - Hiking
-        - Running
-        - Cycling
-        - Mountain biking
-        - Climbing
-        - Winter sports
-        - Water sports
-        - Motorised
+      description: In which languages can you help people and moderate? Up to 3, separated by commas, the main one first.
+      placeholder: Czech, English
     validations:
       required: true

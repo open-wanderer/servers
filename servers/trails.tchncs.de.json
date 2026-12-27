@@ -3,15 +3,10 @@
   "url": "https://trails.tchncs.de",
   "description": "General purpose instance by tchncs.de, not bound to a specific area. It is supported by voluntary donations from users of tchncs.",
   "image": "tchncs.de.png",
-  "regions": [
-    "DE"
-  ],
+  "countries": [],
   "languages": [
     "de",
     "en"
-  ],
-  "categories": [
-    "General"
   ],
   "maintainers": [
     "verymilan"

@@ -21,6 +21,8 @@ A maintainer then reviews the entry. To change it later, fill in the form again.
 
 Every server is checked once a day for its version, whether signup is open, and its number of users and public trails.
 
+Activities are measured, not entered: the list shows those that make up at least 15% of the public trails created on the server. A server with fewer than 20 public trails shows none.
+
 - A server older than 0.21.2 is not listed. It appears by itself after an update.
 - A server that has not answered for 7 days is hidden, and its operator is mentioned in an issue. It returns by itself once it is back online.
 - After 30 days a pull request proposes to remove the entry.
@@ -29,13 +31,13 @@ Every server is checked once a day for its version, whether signup is open, and 
 
 | Path | Content |
 | --- | --- |
-| `servers/<host>.json` | One entry per server, with ISO region and language codes |
+| `servers/<host>.json` | One entry per server, with ISO country and language codes. No countries means that it is for everyone |
 | | `"demo": true` marks a server whose data is reset. It is sorted last and labeled as a test server. |
 | `images/` | Banners |
-| `config.json` | Minimum version, time limits and categories |
+| `config.json` | Minimum version, time limits and measured activities |
 
 - If an operator cannot set a DNS record, confirm the ownership another way and add the label `ownership-verified`. It counts only for the current text of the issue. After an edit, remove it and add it again.
-- When you change the categories or the minimum version, change the form in `.github/ISSUE_TEMPLATE` too. The minimum version matches `kMinimumServerVersion` in the app.
+- When you change the minimum version, change the form in `.github/ISSUE_TEMPLATE` too. The minimum version matches `kMinimumServerVersion` in the app.
 
 Published files:
 

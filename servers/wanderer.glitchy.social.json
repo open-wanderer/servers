@@ -3,15 +3,12 @@
   "url": "https://wanderer.glitchy.social",
   "description": "Wanderer instance for Glitchy.Social users",
   "image": "glitchy.social.jpg",
-  "regions": [
+  "countries": [
     "UA"
   ],
   "languages": [
     "en",
     "uk"
-  ],
-  "categories": [
-    "General"
   ],
   "maintainers": [
     "estevez-dev"

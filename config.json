@@ -3,15 +3,17 @@
   "hideAfterDays": 7,
   "removeAfterDays": 30,
   "statusUrl": "https://open-wanderer.github.io/servers/server/status.json",
-  "categories": [
-    "General",
+  "activities": [
     "Hiking",
+    "Walking",
     "Running",
-    "Cycling",
-    "Mountain biking",
+    "Biking",
     "Climbing",
-    "Winter sports",
-    "Water sports",
-    "Motorised"
-  ]
+    "Skiing",
+    "Canoeing",
+    "Sailing",
+    "Motorcycling"
+  ],
+  "minimumActivityShare": 0.15,
+  "minimumTrailsForActivities": 20
 }

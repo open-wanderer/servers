@@ -3,22 +3,14 @@
   "url": "https://mojestezky.cz",
   "description": "A friendly community Wanderer instance for Czech and Slovak outdoor enthusiasts. MojeStezky.cz is mainly focused on hiking and trail sharing, but also welcomes cycling, running, water activities and other ways of exploring the outdoors.",
   "image": "mojestezky.cz.jpg",
-  "regions": [
+  "countries": [
     "CZ",
-    "SK",
-    "150"
+    "SK"
   ],
   "languages": [
     "cs",
     "sk",
     "en"
-  ],
-  "categories": [
-    "Hiking",
-    "Cycling",
-    "Running",
-    "Water sports",
-    "General"
   ],
   "maintainers": [
     "Dark-Sheepa"
