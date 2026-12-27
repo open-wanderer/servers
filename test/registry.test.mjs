@@ -11,7 +11,7 @@ import { imageUrl, ownsDomain, parseForm, toEntry } from "../lib/submission.mjs"
 
 const now = new Date("2027-01-31T00:00:00.000Z");
 const daysAgo = (n) => new Date(now - n * 86_400_000).toISOString();
-const up = { state: "up", version: "0.21.2", signupOpen: true, users: 3, publicTrails: 4 };
+const up = { state: "up", version: "0.22.0", signupOpen: true, users: 3, publicTrails: 4 };
 
 test("the registry is valid", () => assert.deepEqual(registryErrors(), []));
 
@@ -65,7 +65,7 @@ const server = (nodeInfo, auth) => async (url) => {
   if (status === 0) throw new Error("unreachable");
   return new Response(typeof body === "string" ? body : JSON.stringify(body), { status });
 };
-const info = { software: { name: "wanderer", version: "0.21.2" }, openRegistrations: false, usage: { users: { total: 3 }, localPosts: 4 } };
+const info = { software: { name: "wanderer", version: "0.22.0" }, openRegistrations: false, usage: { users: { total: 3 }, localPosts: 4 } };
 const auth = { password: { enabled: true } };
 
 test("the probe tells servers apart", async () => {
@@ -99,13 +99,13 @@ test("activities are measured by share", async () => {
 test("servers are hidden and return", () => {
   const first = nextStatus(undefined, up, now);
   assert.equal(first.hidden, null);
-  assert.equal(nextStatus(undefined, { ...up, version: "0.21.1" }, now).hidden, "outdated");
+  assert.equal(nextStatus(undefined, { ...up, version: "0.21.2" }, now).hidden, "outdated");
   assert.equal(nextStatus(undefined, { ...up, version: null }, now).hidden, "outdated");
   assert.equal(nextStatus(undefined, { state: "down" }, now).hidden, "never-seen");
 
   const down = (days) => nextStatus({ ...first, online: false, downSince: daysAgo(days) }, { state: "down" }, now);
   assert.equal(down(6).hidden, null);
-  assert.equal(down(6).version, "0.21.2");
+  assert.equal(down(6).version, "0.22.0");
   assert.equal(down(7).hidden, "unreachable");
   const back = nextStatus(down(20), up, now);
   assert.deepEqual([back.hidden, back.downSince, back.daysDown], [null, null, 0]);

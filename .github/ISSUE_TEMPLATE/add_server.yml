@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Your server must run wanderer 0.21.2 or newer and be reachable over HTTPS.
+        Your server must run wanderer 0.22.0 or newer and be reachable over HTTPS.
 
         To show that the domain is yours, add a DNS TXT record before you submit. For `https://trails.example.org`, the record is `_wanderer.trails.example.org` with the value `github=your-github-name`.
 
